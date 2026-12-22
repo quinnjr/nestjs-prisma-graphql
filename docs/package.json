@@ -13,6 +13,11 @@
     "test": "ng test",
     "lint": "ng lint"
   },
+  "pnpm": {
+    "overrides": {
+      "http-proxy-middleware@>=3.0.0 <3.0.11": "^3.0.11"
+    }
+  },
   "dependencies": {
     "@angular/animations": "^21.2.18",
     "@angular/common": "^21.2.18",
