@@ -18,7 +18,7 @@ import { CodeBlockComponent } from '../../components/code-block/code-block.compo
           <div class="text-center">
             <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8 animate-fade-in-up opacity-0">
               <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
-              <span class="text-sm text-steel-300">ESM-first • Prisma 7+ • NestJS</span>
+              <span class="text-sm text-steel-300">ESM-first • Prisma 7 • NestJS</span>
             </div>
 
             <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white mb-6 animate-fade-in-up opacity-0 stagger-1">
@@ -28,7 +28,7 @@ import { CodeBlockComponent } from '../../components/code-block/code-block.compo
 
             <p class="text-xl text-steel-300 max-w-3xl mx-auto mb-10 animate-fade-in-up opacity-0 stagger-2">
               A modern, ESM-first code generator that creates NestJS GraphQL types, inputs, and args
-              directly from your Prisma schema. Built for Prisma 7+ with full TypeScript support.
+              directly from your Prisma schema. Built for Prisma 7 with full TypeScript support.
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up opacity-0 stagger-3">
@@ -247,8 +247,8 @@ export class User {
     },
     {
       icon: '🔷',
-      title: 'Prisma 7+ Ready',
-      description: 'Designed specifically for Prisma 7 and later versions with full DMMF compatibility.',
+      title: 'Prisma 7 Ready',
+      description: 'Designed specifically for Prisma 7 with full DMMF compatibility.',
     },
     {
       icon: '🏗️',
