@@ -42,7 +42,7 @@ import { CodeBlockComponent } from '../../components/code-block/code-block.compo
                   <svg class="w-5 h-5 text-brand-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                   </svg>
-                  <span><strong class="text-white">Prisma 7+</strong> - This generator is built for Prisma 7 and later</span>
+                  <span><strong class="text-white">Prisma 7</strong> - Prisma 8 is not supported, because it removed <code>prisma generate</code></span>
                 </li>
                 <li class="flex items-start gap-3">
                   <svg class="w-5 h-5 text-brand-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -64,6 +64,11 @@ import { CodeBlockComponent } from '../../components/code-block/code-block.compo
               Install the generator as a dev dependency:
             </p>
             <app-code-block [code]="installCode" language="bash" />
+
+            <p class="text-steel-300 my-4">
+              Then install the peer dependencies, keeping Prisma on version 7:
+            </p>
+            <app-code-block [code]="peerInstallCode" language="bash" />
 
             <div class="mt-6 p-4 rounded-lg bg-forge-500/10 border border-forge-500/20">
               <p class="text-sm text-forge-300 flex items-start gap-2">
@@ -88,6 +93,12 @@ import { CodeBlockComponent } from '../../components/code-block/code-block.compo
               Add the generator to your <code>schema.prisma</code> file:
             </p>
             <app-code-block [code]="schemaConfig" language="graphql" filename="schema.prisma" />
+
+            <p class="text-steel-300 my-4">
+              Prisma 7 reads the connection URL from <code>prisma.config.ts</code>, not from the
+              schema (this example uses the <code>dotenv</code> package to load <code>.env</code>):
+            </p>
+            <app-code-block [code]="prismaConfig" language="typescript" filename="prisma.config.ts" />
 
             <div class="mt-6 p-4 rounded-lg bg-brand-500/10 border border-brand-500/20">
               <p class="text-sm text-brand-300">
@@ -198,6 +209,16 @@ npm install -D @quinnjr/nestjs-prisma-graphql
 # Using yarn
 yarn add -D @quinnjr/nestjs-prisma-graphql`;
 
+  peerInstallCode = `pnpm add @nestjs/graphql prisma@7 @prisma/client@7 graphql`;
+
+  prismaConfig = `import 'dotenv/config';
+import { defineConfig, env } from 'prisma/config';
+
+export default defineConfig({
+  schema: 'prisma/schema.prisma',
+  datasource: { url: env('DATABASE_URL') },
+});`;
+
   schemaConfig = `generator client {
   provider = "prisma-client-js"
 }
@@ -210,7 +231,6 @@ generator nestgraphql {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 model User {

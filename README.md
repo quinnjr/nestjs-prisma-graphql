@@ -1,17 +1,17 @@
 # nestjs-prisma-graphql
 
 > [!IMPORTANT]
-> **This package has moved.** The repository now lives at [quinnjr/nestjs-prisma-graphql](https://github.com/quinnjr/nestjs-prisma-graphql) and new versions are published to npm as [`nestjs-prisma-graphql`](https://www.npmjs.com/package/nestjs-prisma-graphql) (previously published as `@quinnjr/nestjs-prisma-graphql`). The old scoped package no longer receives releases — point new installs and existing dependents at the bare `nestjs-prisma-graphql` package.
+> **Prisma 8 is not supported.** Prisma 8 removed `prisma generate`, which is what runs this generator. Stay on Prisma 7 to use this package; see [Prisma 8](#prisma-8).
 
-[![npm version](https://img.shields.io/npm/v/nestjs-prisma-graphql.svg)](https://www.npmjs.com/package/nestjs-prisma-graphql)
+[![npm version](https://img.shields.io/npm/v/@quinnjr/nestjs-prisma-graphql.svg)](https://www.npmjs.com/package/@quinnjr/nestjs-prisma-graphql)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Node.js Version](https://img.shields.io/node/v/nestjs-prisma-graphql.svg)](https://nodejs.org)
+[![Node.js Version](https://img.shields.io/node/v/@quinnjr/nestjs-prisma-graphql.svg)](https://nodejs.org)
 [![Prisma](https://img.shields.io/badge/Prisma-7.x-2D3748?logo=prisma)](https://www.prisma.io)
 [![NestJS](https://img.shields.io/badge/NestJS-11.x-E0234E?logo=nestjs)](https://nestjs.com)
 
 Generate object types, inputs, args, enums, and more from your Prisma schema for seamless integration with `@nestjs/graphql`.
 
-**ESM-first build** — This is an ESM-native fork of [prisma-nestjs-graphql](https://github.com/unlight/prisma-nestjs-graphql), built from the ground up for ESM as the primary module format, with full Prisma 7+ compatibility.
+**ESM-first build** — This is an ESM-native fork of [prisma-nestjs-graphql](https://github.com/unlight/prisma-nestjs-graphql), built from the ground up for ESM as the primary module format, with full Prisma 7 compatibility.
 
 ---
 
@@ -59,7 +59,7 @@ Generate object types, inputs, args, enums, and more from your Prisma schema for
 ## Features
 
 - 🚀 **ESM-first** — Built with ESM as the primary module format using `lodash-es` and proper `.js` extensions
-- 📦 **Prisma 7+ compatible** — Full support for latest Prisma versions and features
+- 📦 **Prisma 7 compatible** — Full support for Prisma 7 features
 - 🔄 **Circular dependency handling** — Generated types load in any order under ESM, with no registry or setup import
 - 🏗️ **NestJS GraphQL ready** — Generates ready-to-use `@nestjs/graphql` decorators and types
 - ⚡ **TypeScript 5.x** — Full support for latest TypeScript features with `NodeNext` module resolution
@@ -73,7 +73,7 @@ Generate object types, inputs, args, enums, and more from your Prisma schema for
 ## Requirements
 
 - **Node.js** >= 20.0.0
-- **Prisma** >= 7.0.0
+- **Prisma** 7.x (Prisma 8 is [not supported](#prisma-8))
 - **@nestjs/graphql** >= 12.0.0
 - **TypeScript** >= 5.0.0
 
@@ -97,7 +97,7 @@ yarn add -D @quinnjr/nestjs-prisma-graphql
 Ensure you have the required peer dependencies installed:
 
 ```bash
-pnpm add @nestjs/graphql prisma @prisma/client graphql
+pnpm add @nestjs/graphql prisma@7 @prisma/client@7 graphql
 ```
 
 ### Optional Dependencies
@@ -128,7 +128,6 @@ pnpm add class-validator class-transformer
 // schema.prisma
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 generator client {
@@ -160,6 +159,20 @@ model Post {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+```
+
+Prisma 7 reads the connection URL from `prisma.config.ts`, not from the schema (this example uses
+the `dotenv` package to load `.env`):
+
+```typescript
+// prisma.config.ts
+import 'dotenv/config';
+import { defineConfig, env } from 'prisma/config';
+
+export default defineConfig({
+  schema: 'prisma/schema.prisma',
+  datasource: { url: env('DATABASE_URL') },
+});
 ```
 
 ### 2. Generate Types
@@ -1134,6 +1147,15 @@ src/@generated/
 ## Troubleshooting
 
 ### Common Issues
+
+#### Prisma 8
+
+`prisma generate` fails with `CLI.V7_COMMAND` on Prisma 8. That release has no client generation
+step, so nothing runs this generator. Install Prisma 7 instead:
+
+```bash
+pnpm add prisma@7 @prisma/client@7
+```
 
 #### "Cannot find module" errors in ESM
 
