@@ -2,19 +2,19 @@
 
 > Generate NestJS GraphQL types from your Prisma schema with ESM-first support.
 
-An ESM-native Prisma generator that produces object types, inputs, args, enums, and more from your Prisma schema for seamless integration with @nestjs/graphql. Built from the ground up for ESM as the primary module format with full Prisma 7+ compatibility. Includes a type registry for circular dependency resolution, first-class class-validator integration, custom decorator support, and works with both Express and Fastify NestJS platforms (Apollo and Mercurius).
+An ESM-native Prisma generator that produces object types, inputs, args, enums, and more from your Prisma schema for seamless integration with @nestjs/graphql. Built from the ground up for ESM as the primary module format with full Prisma 7 compatibility (Prisma 8 is not supported). Includes circular dependency handling that needs no setup, first-class class-validator integration, custom decorator support, and works with both Express and Fastify NestJS platforms (Apollo and Mercurius).
 
 ## Links
 
 - [Documentation](https://quinnjr.github.io/nestjs-prisma-graphql/)
 - [GitHub Repository](https://github.com/quinnjr/nestjs-prisma-graphql)
-- [npm Package](https://www.npmjs.com/package/nestjs-prisma-graphql)
+- [npm Package](https://www.npmjs.com/package/@quinnjr/nestjs-prisma-graphql)
 
 ## Key Features
 
 - ESM-first build using lodash-es and proper .js extensions
-- Prisma 7+ compatible with full support for latest Prisma versions
-- Built-in circular dependency handling with type registry for ESM import resolution
+- Prisma 7 compatible (Prisma 8 is not supported: it removed `prisma generate`)
+- Built-in circular dependency handling under ESM, with no registry or setup import
 - Generates ready-to-use @nestjs/graphql decorators and types
 - TypeScript 5.x support with NodeNext module resolution
 - First-class class-validator integration for validation decorators
