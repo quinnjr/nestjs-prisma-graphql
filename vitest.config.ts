@@ -1,6 +1,8 @@
-import { defineConfig } from 'vitest/config';
+// Type-only: Node 20 runs these tests with vitest 4 (pnpm test:node20), and
+// vitest 5, which 'vitest/config' belongs to, needs Node 22.
+import type { ViteUserConfig } from 'vitest/config';
 
-export default defineConfig({
+const config: ViteUserConfig = {
   test: {
     globals: true,
     environment: 'node',
@@ -27,10 +29,7 @@ export default defineConfig({
     hookTimeout: 10000,
     reporters: ['verbose'],
     pool: 'threads',
-    poolOptions: {
-      threads: {
-        singleThread: true,
-      },
-    },
   },
-});
+};
+
+export default config;

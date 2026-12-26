@@ -81,8 +81,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # vitest 5 needs Node 22, so Node 20 runs the same specs with vitest 4.
       - name: Run tests
-        run: pnpm test
+        run: pnpm ${{ matrix.node-version == '20' && 'test:node20' || 'test' }}
 
       - name: Run tests with coverage
         if: matrix.node-version == '22'
