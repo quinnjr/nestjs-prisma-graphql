@@ -22,8 +22,7 @@
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
     "noEmit": true,
-    "pretty": true,
-    "ignoreDeprecations": "6.0"
+    "pretty": true
   },
   "include": ["src"],
   "exclude": ["node_modules", "dist", "@generated"]
