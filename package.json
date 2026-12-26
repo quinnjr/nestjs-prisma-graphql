@@ -79,7 +79,8 @@
   "packageManager": "pnpm@10.11.0",
   "pnpm": {
     "overrides": {
-      "ws": ">=8.21.0"
+      "ws": ">=8.21.0",
+      "mysql2": "^3.25.0"
     }
   },
   "dependencies": {
