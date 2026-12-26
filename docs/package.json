@@ -15,7 +15,7 @@
   },
   "pnpm": {
     "overrides": {
-      "http-proxy-middleware@>=3.0.0 <3.0.11": "^3.0.11"
+      "http-proxy-middleware@>=4.0.0 <4.2.2": "^4.2.2"
     }
   },
   "dependencies": {
