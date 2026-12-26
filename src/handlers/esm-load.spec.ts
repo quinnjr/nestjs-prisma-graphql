@@ -203,7 +203,8 @@ void main();
         skipLibCheck: true,
         strict: true,
         target: 'es2022',
-        types: [],
+        // app.ts uses node:fs and process; NestJS 12 no longer pulls these types in
+        types: ['node'],
       },
       include: ['generated/**/*.ts', 'app.ts'],
     }),
