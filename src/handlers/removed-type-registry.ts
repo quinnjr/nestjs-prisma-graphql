@@ -2,7 +2,7 @@ import type { EventArguments } from '../types.js';
 
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
-import { Node, type SourceFile } from 'ts-morph';
+import { type SourceFile, SyntaxKind } from 'ts-morph';
 
 type LogFunction = (message: string) => void;
 const globalConsole: { log: (message?: unknown) => void } = globalThis.console;
@@ -131,12 +131,12 @@ function isGeneratedRegistryConsumer(sourceFile: SourceFile): boolean {
     statement =>
       statement === lastStatement ||
       statement === classDeclaration ||
-      Node.isImportDeclaration(statement) ||
-      Node.isTypeAliasDeclaration(statement),
+      statement.getKind() === SyntaxKind.ImportDeclaration ||
+      statement.getKind() === SyntaxKind.TypeAliasDeclaration,
   );
   const onlyProperties = classDeclaration
     .getMembers()
-    .every(member => Node.isPropertyDeclaration(member));
+    .every(member => member.getKind() === SyntaxKind.PropertyDeclaration);
   const registersItself =
     lastStatement.getText().replaceAll(/\s/g, '') ===
     `registerType('${className}',${className});`;

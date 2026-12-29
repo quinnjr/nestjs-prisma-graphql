@@ -203,7 +203,8 @@ void main();
         skipLibCheck: true,
         strict: true,
         target: 'es2022',
-        types: [],
+        // app.ts uses node:fs and process; NestJS 12 no longer pulls these types in
+        types: ['node'],
       },
       include: ['generated/**/*.ts', 'app.ts'],
     }),
@@ -277,6 +278,10 @@ describe('esmCompatible output has no type registry', () => {
   it('compiles under strict mode with emitDecoratorMetadata', () => {
     expect(built.compileError).toBeUndefined();
   });
+
+  it('type-checks with TypeScript 6 as well as with the native compiler', () => {
+    exec(built.directory, bin('tsc6'), ['-p', 'tsconfig.json', '--noEmit']);
+  }, 120_000);
 
   it('generates no registry files, registerType() or getType() calls', () => {
     const generated = path.join(built.directory, 'generated');
@@ -563,6 +568,10 @@ describe('non-ESM output compiled as CommonJS', () => {
     expect(built.compileError).toBeUndefined();
     expect(sdl).toMatch(/type Post \{[^}]*author: User!/);
     expect(sdl).toMatch(/type User \{[^}]*posts: \[Post!\]/);
+  }, 120_000);
+
+  it('type-checks with TypeScript 6 as well as with the native compiler', () => {
+    exec(built.directory, bin('tsc6'), ['-p', 'tsconfig.json', '--noEmit']);
   }, 120_000);
 
   it('matches the schema of the same models generated in ESM mode', () => {
